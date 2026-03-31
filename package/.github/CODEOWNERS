@@ -1,0 +1,8 @@
+# Ajuste os owners conforme seu time
+
+/specifications/ @product-owner @domain-expert @tech-lead
+/docs/adr/ @tech-lead @architect
+/docs/plans/ @tech-lead @product-owner
+/backend/ @backend-lead
+/frontend/ @frontend-lead
+/.github/ @platform-lead

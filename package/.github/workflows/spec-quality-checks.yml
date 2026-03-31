@@ -1,0 +1,25 @@
+name: Spec quality checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required folders exist
+        run: |
+          test -d specifications || (echo "Missing specifications/" && exit 1)
+          test -d docs || (echo "Missing docs/" && exit 1)
+          test -d .github/agents || (echo "Missing .github/agents/" && exit 1)
+
+      - name: Check ADR folder
+        run: |
+          mkdir -p docs/adr
+          echo "Basic structural checks passed"

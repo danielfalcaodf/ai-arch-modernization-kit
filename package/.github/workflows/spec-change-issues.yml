@@ -1,0 +1,68 @@
+name: Create issues for spec changes
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'specifications/**/*.md'
+      - 'docs/adr/**/*.md'
+  push:
+    branches: [main]
+    paths:
+      - 'specifications/**/*.md'
+      - 'docs/adr/**/*.md'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  spec-change-issues:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect changed specs and ADRs
+        id: changed
+        run: |
+          CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'specifications/**/*.md' 'docs/adr/**/*.md' \
+            | grep -v '/templates/' \
+            | grep -v '/drafts/' \
+            || true)
+          echo "files<<EOF" >> $GITHUB_OUTPUT
+          echo "$CHANGED" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+          if [ -n "$CHANGED" ]; then
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create review issues for changed specs
+        if: steps.changed.outputs.has_changes == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const files = `${{ steps.changed.outputs.files }}`.trim().split('\n').filter(f => f);
+            for (const file of files) {
+              const title = `[SPEC] Review needed: ${file}`;
+              // Check if issue already exists
+              const existing = await github.rest.issues.listForRepo({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'open',
+                labels: 'spec-change,needs-review'
+              });
+              const alreadyExists = existing.data.some(i => i.title === title);
+              if (!alreadyExists) {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: title,
+                  body: `A specification or ADR was changed and needs review:\n\n- File: \`${file}\`\n- Commit: ${context.sha}\n\nPlease review the change and update the decision-register if needed.`,
+                  labels: ['spec-change', 'needs-review']
+                });
+              }
+            }
