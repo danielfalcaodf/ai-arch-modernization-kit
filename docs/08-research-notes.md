@@ -6,9 +6,12 @@ Este documento registra as referências metodológicas e técnicas que fundament
 
 ## Ecossistema SpecOps considerado
 
+> **Citação:** Este kit é baseado na metodologia **SpecOps: Specification-Driven Legacy System Modernization**.
+> Repositório: [https://github.com/spec-ops-method/spec-ops](https://github.com/spec-ops-method/spec-ops) | Site oficial: [https://spec-ops.ai/](https://spec-ops.ai/)
+
 Os seguintes repositórios e materiais do ecossistema SpecOps foram analisados como base:
 
-- `spec-ops-method/spec-ops` — metodologia principal
+- [`spec-ops-method/spec-ops`](https://github.com/spec-ops-method/spec-ops) — metodologia principal
 - `spec-ops-method/spec-ops-agents-file` — padrões de comportamento para agentes
 - `spec-ops-method/spec-ops-action` — automação via GitHub Actions
 - `spec-ops-method/spec-ops-demo` — demonstração prática da metodologia

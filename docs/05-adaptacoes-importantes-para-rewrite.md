@@ -1,6 +1,6 @@
 # Adaptações do modelo SpecOps para rewrite arquitetural
 
-Este kit é baseado na abordagem SpecOps, adaptada para um cenário específico: modernização ou reescrita de sistemas legados onde o objetivo não é apenas portar o código, mas redesenhar a arquitetura e corrigir problemas estruturais.
+Este kit é baseado na metodologia [SpecOps (Specification-Driven Legacy System Modernization)](https://github.com/spec-ops-method/spec-ops), adaptada para um cenário específico: modernização ou reescrita de sistemas legados onde o objetivo não é apenas portar o código, mas redesenhar a arquitetura e corrigir problemas estruturais. Veja também o site oficial: [spec-ops.ai](https://spec-ops.ai/).
 
 Este documento descreve o que foi mantido, o que foi adaptado e por quê.
 

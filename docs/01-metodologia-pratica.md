@@ -4,7 +4,7 @@
 
 Este kit é um método estruturado para modernização de sistemas legados com uso de agentes de IA, prompts reutilizáveis e governança de decisões baseada em artefatos versionados.
 
-Ele é inspirado em abordagens do tipo SpecOps, adaptado para o contexto específico de **rewrites arquiteturais com decisão explícita de nova stack e manutenção controlada de comportamento**.
+Ele é inspirado na metodologia [SpecOps (Specification-Driven Legacy System Modernization)](https://github.com/spec-ops-method/spec-ops), adaptado para o contexto específico de **rewrites arquiteturais com decisão explícita de nova stack e manutenção controlada de comportamento**. Veja também o site oficial: [spec-ops.ai](https://spec-ops.ai/).
 
 O método não é um conversor automático de código. É um processo deliberado que:
 

@@ -199,6 +199,16 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) para mais detalhes.
 
 ---
 
+## Citação
+
+Este kit é baseado na metodologia **SpecOps** (Specification-Driven Legacy System Modernization). Se você usar este kit em seu trabalho ou pesquisa, por favor cite a metodologia original:
+
+- **SpecOps: Specification-Driven Legacy System Modernization**
+  - Repositório: [https://github.com/spec-ops-method/spec-ops](https://github.com/spec-ops-method/spec-ops)
+  - Site oficial: [https://spec-ops.ai/](https://spec-ops.ai/)
+
+---
+
 ## Licença
 
 Este projeto está licenciado sob a [MIT License](LICENSE).
