@@ -20,24 +20,43 @@ Obrigado pelo interesse em contribuir! Este kit é open source e contribuições
 
 ### Enviar Pull Request
 
+Este repositório segue **Git Flow**:
+
+```
+main        ← somente releases com tag (v1.2.0)
+develop     ← integração contínua das features
+feature/*   ← nova capacidade      → develop
+release/*   ← estabilização        → main + develop
+hotfix/*    ← correção urgente     → main + develop
+```
+
 1. Faça um fork deste repositório.
-2. Crie uma branch para sua feature ou correção:
+2. Crie a branch a partir de `develop`, com prefixo Git Flow:
    ```bash
-   git checkout -b minha-melhoria
+   git checkout develop
+   git checkout -b feature/nome-da-melhoria
    ```
 3. Faça as alterações necessárias.
-4. Faça commit das mudanças com uma mensagem descritiva:
+4. Faça commit seguindo **Conventional Commits**:
    ```bash
-   git commit -m 'Melhoria: descrição breve do que foi alterado'
+   git commit -m 'feat(agents): adiciona verificação de contrato de saída'
    ```
+   Prefixos aceitos: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, `test:`.
 5. Envie para o fork:
    ```bash
-   git push origin minha-melhoria
+   git push -u origin feature/nome-da-melhoria
    ```
-6. Abra um Pull Request descrevendo:
+6. Abra um Pull Request **para `develop`** descrevendo:
    - O que foi alterado.
    - Por que a alteração é necessária.
-   - Quais arquivos foram afetados.
+   - Como validar.
+   - Link para o PRD ou ADR governante.
+
+**Regras de commit obrigatórias:**
+
+- Nunca commite direto em `main` ou `develop`.
+- Commits **não podem conter** trailers de co-autoria (`Co-Authored-By:`, `Claude-Session:`)
+  nem referência a modelo, sessão ou ferramenta de IA. A autoria é da pessoa responsável.
 
 ---
 

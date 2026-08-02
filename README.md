@@ -185,15 +185,39 @@ rollout-governor
 
 ---
 
+## Evolução: plugin framework de IA (`arch-modernizer`)
+
+Este kit está evoluindo de uma coleção de arquivos copiados manualmente para um
+**plugin framework instalável no Claude Code**, com agentes, comandos, skills e
+governança executável por hooks.
+
+| Documento | Conteúdo |
+|-----------|----------|
+| [CLAUDE.md](CLAUDE.md) | Arquitetura do framework em 5 camadas, anatomia dos componentes, convenções e regras do repositório |
+| [docs/prd/PRD-arch-modernizer.md](docs/prd/PRD-arch-modernizer.md) | PRD completo: visão, personas, requisitos funcionais e não funcionais, roadmap, riscos e fundamentos bibliográficos |
+
+Principais mudanças previstas em relação ao formato atual:
+
+- **Instalação versionada** via marketplace, em vez de `cp -r package/.`
+- **Governança determinística**: os bloqueios do pipeline passam a ser *hooks* que negam a
+  operação, e não apenas instruções em prompt.
+- **Camada de conhecimento**: o método sai dos prompts dos agentes e vira *skills*
+  carregadas sob demanda.
+- **Fonte canônica única**: a distribuição para GitHub Copilot passa a ser gerada por build.
+
+---
+
 ## Contribuindo
 
 Este é um projeto open source. Contribuições são bem-vindas:
 
+O projeto segue **Git Flow** e **Conventional Commits**:
+
 1. Faça um fork deste repositório.
-2. Crie uma branch para sua feature ou correção (`git checkout -b minha-melhoria`).
-3. Faça commit das mudanças (`git commit -m 'Melhoria: descrição breve'`).
-4. Envie para o fork (`git push origin minha-melhoria`).
-5. Abra um Pull Request descrevendo o que foi alterado e por quê.
+2. Crie a branch a partir de `develop` (`git checkout -b feature/minha-melhoria`).
+3. Faça commit das mudanças (`git commit -m 'feat: descrição breve'`).
+4. Envie para o fork (`git push -u origin feature/minha-melhoria`).
+5. Abra um Pull Request **para `develop`** descrevendo o que foi alterado, por quê e como validar.
 
 Veja [CONTRIBUTING.md](CONTRIBUTING.md) para mais detalhes.
 
